@@ -6,7 +6,7 @@ regions of the motor cortex for chronic neuropathic pain*.
 They read local field potential (LFP) spectra recorded by a Medtronic Percept PC
 (BrainSense Survey) through an epidural cortical paddle, compute the ratio of the low-beta
 to the high-beta peak amplitude, and reconstruct the stimulation delivered when the patient
-switches stimulation on and off herself.
+switches stimulation on and off.
 
 ## Functions
 
@@ -32,8 +32,7 @@ switches stimulation on and off herself.
 - **Patient-controlled stimulation.** Each switch-on starts with an ON phase of the programmed
   cycling (ON = 120 min, OFF = 40 min); a switch-on of D minutes is divided into
   K = ⌈D/160⌉ bouts, the k-th spanning [160k, min(160k + 120, D)] min after the switch-on.
-  Switch-ons shorter than 60 s are ignored; bouts per day are summarized over full days
-  (≥ 23 h logged).
+
 
 ## Requirements
 
