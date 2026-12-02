@@ -1,0 +1,5 @@
+# patient data and MATLAB outputs are never committed
+*.json
+*.mat
+*.fig
+*.asv
