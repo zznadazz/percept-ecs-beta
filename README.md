@@ -24,11 +24,10 @@ switches stimulation on and off.
 - **Peak detection.** Local maxima are detected once over the whole spectrum (`findpeaks`,
   0 Hz excluded); the peak of a band is the largest local maximum inside the band (limits
   included), so that peaks close to a band limit are not missed. If a band has no local
-  maximum, its largest value is returned and flagged.
+  maximum, the in-band sample closest to the band's median magnitude is used instead and
+  flagged (same rule for every spectrum).
 - **Ratio.** R = P(β<sub>low</sub>) / P(β<sub>high</sub>) (Eq. 1); change from baseline
   %ΔR = (R<sub>ON</sub> − R<sub>OFF</sub>) / R<sub>OFF</sub> × 100 (Eq. 2).
-  For a baseline spectrum without a true low-beta peak, `'LowValue', "median"` uses the
-  in-band sample closest to the band's median magnitude.
 - **Patient-controlled stimulation.** Each switch-on starts with an ON phase of the programmed
   cycling (ON = 120 min, OFF = 40 min); a switch-on of D minutes is divided into
   K = ⌈D/160⌉ bouts, the k-th spanning [160k, min(160k + 120, D)] min after the switch-on.

@@ -38,8 +38,6 @@ fprintf('Mean %% change over all monopolar recordings: %+.1f %%\n', mean(T.PctCh
 %% 3. One channel, before vs after
 out = plot_spectra_compare(off_file, on_file, 9, 'Labels', ["OFF" "ON"]);
 % A level average:  plot_spectra_compare(off_file, on_file, ["Right" "L1"]);
-% No true low-beta peak in the baseline spectrum:
-%   plot_spectra_compare(off_file, on_file, 1, 'LowValueBefore', "median");
 
 
 %% 4. Patient-controlled stimulation reconstructed from the event log

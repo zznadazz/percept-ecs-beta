@@ -13,8 +13,6 @@ function out = plot_spectra_compare(json_before, json_after, channel, varargin)
 %
 %   out = PLOT_SPECTRA_COMPARE(..., Name, Value) options:
 %       'Labels'         legend labels, default ["Before" "After"]
-%       'LowValueBefore' "peak" (default) | "median": low-beta value of the
-%                        "before" spectrum (see BETA_PEAK_RATIO)
 %       'LowBand', 'HighBand'   bands (Hz), default [10 20] and [20 30]
 %       'XLim'           frequency range shown (Hz), default [0 60]
 %
@@ -28,7 +26,6 @@ function out = plot_spectra_compare(json_before, json_after, channel, varargin)
 
     p = inputParser;
     addParameter(p, 'Labels', ["Before" "After"]);
-    addParameter(p, 'LowValueBefore', "peak");
     addParameter(p, 'LowBand', [10 20]);
     addParameter(p, 'HighBand', [20 30]);
     addParameter(p, 'XLim', [0 60]);
@@ -38,7 +35,7 @@ function out = plot_spectra_compare(json_before, json_after, channel, varargin)
 
     [fB, mB, name] = channel_spectrum(read_survey_spectra(json_before), channel);
     [fA, mA]       = channel_spectrum(read_survey_spectra(json_after), channel);
-    out.Before = beta_peak_ratio(fB, mB, bands{:}, 'LowValue', opt.LowValueBefore);
+    out.Before = beta_peak_ratio(fB, mB, bands{:});
     out.After  = beta_peak_ratio(fA, mA, bands{:});
     out.PctChange = (out.After.Ratio - out.Before.Ratio) / out.Before.Ratio * 100;
 
