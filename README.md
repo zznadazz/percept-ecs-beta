@@ -1,7 +1,7 @@
 # percept-ecs-beta
 
-MATLAB functions accompanying the Brief Communication *Epidural stimulation of non-motor
-regions of the motor cortex for chronic neuropathic pain*.
+MATLAB functions accompanying the Brief Communication *Anatomo-functional rationale of epidural stimulation of non-motor
+regions of the motor cortex to treat chronic neuropathic pain*.
 
 They read local field potential (LFP) spectra recorded by a Medtronic Percept PC
 (BrainSense Survey) through an epidural cortical paddle, compute the ratio of the low-beta
